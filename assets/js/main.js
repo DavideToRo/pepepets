@@ -265,6 +265,8 @@
     const contacto = (form.querySelector('#contacto')?.value || '').trim();
     const tamanoSel = form.querySelector('#tamano');
     const tamanoTexto = tamanoSel ? tamanoSel.options[tamanoSel.selectedIndex].text : '';
+    const acabadoSel = form.querySelector('#acabado');
+    const acabadoTexto = acabadoSel ? acabadoSel.options[acabadoSel.selectedIndex].text : 'Pintado realista a color';
     const notas = (form.querySelector('#notas')?.value || '').trim();
     const privacidad = form.querySelector('#privacidad')?.checked;
 
@@ -321,6 +323,7 @@
       ``,
       `• Mascota: ${mascota}`,
       `• Formato: ${tamanoTexto}`,
+      `• Acabado: ${acabadoTexto}`,
       `• Contacto: ${contacto}`,
       `• Notas especiales: ${notas}`,
       `• Fotos preparadas (${selectedFiles.length}): ${photoNames}`,
@@ -366,15 +369,49 @@
   if (modal) {
     const cases = [
       {
-        counter: 'CASO 01 / 04 · PIEZA REAL',
+        counter: 'PIEZA 01 / 04 · TRABAJO REAL',
+        title: 'Mía',
+        desc: 'Figura individual pintada a mano a todo color capturando su expresión sonriente, los matices negro y fuego del pelaje, su collar y una peana de césped con placa envejecida «Mia».',
+        beforeSrc: 'assets/img/mia-frontal.webp',
+        beforeAlt: 'Vista frontal de la figura real pintada a mano de Mía',
+        beforeTag: 'Vista frontal',
+        afterSrc: 'assets/img/mia-detalle.webp',
+        afterAlt: 'Vista tres cuartos de Mía sobre peana de césped con placa dorada',
+        afterTag: 'Vista 3/4 y peana',
+        loupeSrc: 'assets/img/mia-frontal.webp',
+        specs: [
+          ['Taller', '@crea_layer_ · @pepeoscuro'],
+          ['Acabado', 'Pintado realista a color'],
+          ['Peana', 'Césped, musgo y placa envejecida'],
+        ],
+      },
+      {
+        counter: 'PIEZA 02 / 04 · TRABAJO REAL',
+        title: 'Homenaje en bronce envejecido',
+        desc: 'Escultura conmemorativa conjunta de persona abrazando a sus dos perros, terminada a mano con pátina metálica en bronce envejecido sobre peana ovalada con huella en relieve.',
+        beforeSrc: 'assets/img/bronce-familia.webp',
+        beforeAlt: 'Escultura conmemorativa en acabado bronce envejecido abrazando a dos perros',
+        beforeTag: 'Escultura completa',
+        afterSrc: 'assets/img/bronce-detalle.webp',
+        afterAlt: 'Primer plano de la pátina manual en bronce y huella en la base',
+        afterTag: 'Detalle de pátina',
+        loupeSrc: 'assets/img/bronce-familia.webp',
+        specs: [
+          ['Taller', '@crea_layer_ · @pepeoscuro'],
+          ['Acabado', 'Bronce envejecido a pincel'],
+          ['Peana', 'Base ovalada con huella en relieve'],
+        ],
+      },
+      {
+        counter: 'PIEZA 03 / 04 · TRABAJO REAL',
         title: 'Zeus y Eydá',
         desc: 'Figura personalizada de persona y perro pintada a pincel con degradados acrílicos en el pelaje, collar de cuero con anilla metálica y peana de piedra con musgo y nombre en relieve.',
-        beforeSrc: 'assets/img/propuestas/antes-zeus.webp',
-        beforeAlt: 'Fotografía original de Zeus en un parque',
-        beforeTag: 'Antes · Foto original',
+        beforeSrc: 'assets/img/zeus-eyda-hero.webp',
+        beforeAlt: 'Vista completa de la figura real Zeus y Eydá',
+        beforeTag: 'Vista completa',
         afterSrc: 'assets/img/zeus-eyda-peana.webp',
-        afterAlt: 'Figura artesanal pintada a mano de Zeus y Eydá sobre peana grabada',
-        afterTag: 'Después · Figura 3D',
+        afterAlt: 'Detalle del pelaje, collar y letras Zeus y Eydá en relieve',
+        afterTag: 'Detalle pelaje y placa',
         loupeSrc: 'assets/img/zeus-eyda-hero.webp',
         specs: [
           ['Taller', '@crea_layer_ · @pepeoscuro'],
@@ -383,41 +420,7 @@
         ],
       },
       {
-        counter: 'CASO 02 / 04 · MUESTRA',
-        title: 'Milo',
-        desc: 'Ejemplo de figura conmemorativa de gato atigrado modelada a partir de una foto cotidiana de móvil, pintada en tonos cálidos sobre base de tierra fina y letras doradas.',
-        beforeSrc: 'assets/img/propuestas/antes-milo.webp',
-        beforeAlt: 'Fotografía original de Milo junto a una ventana',
-        beforeTag: 'Antes · Foto móvil',
-        afterSrc: 'assets/img/propuestas/despues-milo.webp',
-        afterAlt: 'Ejemplo de figura pintada de Milo sobre peana de tierra y musgo',
-        afterTag: 'Después · Figura 15 cm',
-        loupeSrc: 'assets/img/propuestas/despues-milo.webp',
-        specs: [
-          ['Formato', 'Mediana (15–18 cm aprox.)'],
-          ['Acabado', 'Veladuras acrílicas mate'],
-          ['Peana', 'Tierra, gravilla, musgo y nombre'],
-        ],
-      },
-      {
-        counter: 'CASO 03 / 04 · MUESTRA',
-        title: 'Luna',
-        desc: 'Ejemplo de escultura de perrita de pelo rizado conservando su collar rojo característico sobre una peana de adoquín esculpido y pincel seco.',
-        beforeSrc: 'assets/img/propuestas/antes-luna.webp',
-        beforeAlt: 'Fotografía original de Luna con collar rojo',
-        beforeTag: 'Antes · Foto móvil',
-        afterSrc: 'assets/img/propuestas/despues-luna.webp',
-        afterAlt: 'Ejemplo de figura de Luna sobre peana de adoquines y musgo',
-        afterTag: 'Después · Peana adoquín',
-        loupeSrc: 'assets/img/propuestas/despues-luna.webp',
-        specs: [
-          ['Formato', 'Mediana (15–18 cm aprox.)'],
-          ['Detalle', 'Textura de pelaje y collar fiel'],
-          ['Peana', 'Adoquín gris y brotes de musgo'],
-        ],
-      },
-      {
-        counter: 'CASO 04 / 04 · TALLER REAL',
+        counter: 'PIEZA 04 / 04 · TALLER REAL',
         title: 'Del archivo 3D al pincel',
         desc: 'Vista real de nuestra mesa de trabajo en Alicante: software de preparación 3D, botes de acrílico, pinceles finos y peanas naturales trabajadas una a una.',
         beforeSrc: 'assets/img/taller-pintado.webp',
