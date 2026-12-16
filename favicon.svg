@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#1C2520"/>
+  <!-- Peana artesanal en terracota/ocre -->
+  <path d="M13 48.5C13 46.8 21.5 45.5 32 45.5C42.5 45.5 51 46.8 51 48.5V51C51 52.8 42.5 54 32 54C21.5 54 13 52.8 13 51V48.5Z" fill="#A84B2F"/>
+  <ellipse cx="32" cy="48.2" rx="19" ry="2.7" fill="#D7A86E"/>
+  <!-- Huella en marfil cálido -->
+  <ellipse cx="32" cy="36.2" rx="7.2" ry="5.8" fill="#F9F6F0"/>
+  <ellipse cx="21.5" cy="28.5" rx="3.1" ry="4.1" transform="rotate(-22 21.5 28.5)" fill="#F9F6F0"/>
+  <ellipse cx="28.3" cy="23.2" rx="3.1" ry="4.3" transform="rotate(-8 28.3 23.2)" fill="#F9F6F0"/>
+  <ellipse cx="35.7" cy="23.2" rx="3.1" ry="4.3" transform="rotate(8 35.7 23.2)" fill="#F9F6F0"/>
+  <ellipse cx="42.5" cy="28.5" rx="3.1" ry="4.1" transform="rotate(22 42.5 28.5)" fill="#F9F6F0"/>
+  <!-- Brote de salvia/musgo -->
+  <path d="M41.5 45.8C43.2 43.2 46.5 42.3 48.4 43.3C47.5 45.3 44.8 46.6 41.5 45.8Z" fill="#9BB69A"/>
+</svg>

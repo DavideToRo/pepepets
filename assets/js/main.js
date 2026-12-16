@@ -1,0 +1,621 @@
+/* ==========================================================================
+   PepePets — JS ligero de producción:
+   1. Menú móvil accesible
+   2. Galería horizontal vinculada al scroll en escritorio + táctil en móvil
+   3. Aviso discreto sin cookies de rastreo
+   4. Formulario de pedido con subida de fotos, validación y antispam
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  /* 1. Menú móvil accesible */
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const siteNav = document.getElementById('site-nav');
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      siteNav.classList.toggle('is-open', !expanded);
+    });
+
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        siteNav.classList.remove('is-open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        navToggle.setAttribute('aria-expanded', 'false');
+        siteNav.classList.remove('is-open');
+        navToggle.focus();
+      }
+    });
+  }
+
+  /* 2. Galería horizontal en escritorio (sticky) + progreso táctil en móvil */
+  const track = document.getElementById('galeria');
+  const rail = document.getElementById('hscroll-rail');
+  const viewport = document.getElementById('hscroll-viewport');
+  const fill = document.getElementById('hscroll-fill');
+  const counter = document.getElementById('hscroll-counter');
+
+  if (track && rail && viewport) {
+    const totalSlides = rail.children.length;
+    let ticking = false;
+
+    const setProgress = (p) => {
+      const clamped = Math.max(0, Math.min(1, p));
+      if (fill) fill.style.width = `${25 + clamped * 75}%`;
+      if (counter) {
+        const idx = Math.min(totalSlides, Math.floor(clamped * totalSlides) + 1);
+        counter.textContent = `0${idx} / 0${totalSlides}`;
+      }
+    };
+
+    const updateDesktop = () => {
+      ticking = false;
+      if (window.innerWidth < 900) {
+        rail.style.transform = '';
+        return;
+      }
+      const rect = track.getBoundingClientRect();
+      const scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const progress = Math.max(0, Math.min(1, (-rect.top + 70) / scrollable));
+      const maxShift = Math.max(0, rail.scrollWidth - window.innerWidth + 80);
+      rail.style.transform = `translate3d(${-(progress * maxShift).toFixed(1)}px, 0, 0)`;
+      setProgress(progress);
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateDesktop);
+      }
+    };
+
+    viewport.addEventListener(
+      'scroll',
+      () => {
+        if (window.innerWidth >= 900) return;
+        const max = viewport.scrollWidth - viewport.clientWidth;
+        if (max > 0) setProgress(viewport.scrollLeft / max);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateDesktop();
+  }
+
+  /* 3. Aviso de ausencia de cookies de rastreo */
+  const cookieNotice = document.getElementById('cookie-notice');
+  const cookieDismiss = document.getElementById('cookie-dismiss');
+  const STORAGE_KEY = 'pepepets_notice_seen_v1';
+
+  if (cookieNotice && cookieDismiss) {
+    let seen = false;
+    try {
+      seen = window.localStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+      seen = false;
+    }
+    if (!seen) cookieNotice.hidden = false;
+
+    cookieDismiss.addEventListener('click', () => {
+      cookieNotice.hidden = true;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        // Sin almacenamiento disponible en modo privado
+      }
+    });
+  }
+
+  /* 4. Preselección rápida de tamaño desde las tarjetas */
+  document.querySelectorAll('[data-select-size]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-select-size');
+      const select = document.getElementById('tamano');
+      if (select && val) select.value = val;
+    });
+  });
+
+  /* 5. Formulario de pedido: subida de fotos + validación + antispam */
+  const form = document.getElementById('pedido-form');
+  if (!form) return;
+
+  const loadedAt = Date.now();
+  const fileInput = form.querySelector('#fotos');
+  const uploadZone = form.querySelector('[data-upload-zone]');
+  const previewsWrap = form.querySelector('[data-upload-previews]');
+  const uploadCount = form.querySelector('[data-upload-count]');
+  const statusEl = form.querySelector('[data-form-status]');
+  const resultBox = form.querySelector('[data-form-result]');
+  const resultText = form.querySelector('[data-form-result-text]');
+  const copyBtn = form.querySelector('[data-copy-btn]');
+
+  let selectedFiles = [];
+
+  const setError = (id, msg) => {
+    const input = form.querySelector(`#${id}`);
+    const err = form.querySelector(`[data-error="${id}"]`);
+    if (input) {
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+    if (err) err.textContent = msg || '';
+  };
+
+  const renderPreviews = () => {
+    if (!previewsWrap) return;
+    previewsWrap.innerHTML = '';
+
+    selectedFiles.forEach((file, index) => {
+      const item = document.createElement('div');
+      item.className = 'upload-thumb';
+
+      const img = document.createElement('img');
+      img.alt = `Foto seleccionada: ${file.name}`;
+      const url = URL.createObjectURL(file);
+      img.src = url;
+      img.onload = () => URL.revokeObjectURL(url);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.setAttribute('aria-label', `Quitar ${file.name}`);
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        renderPreviews();
+      });
+
+      item.appendChild(img);
+      item.appendChild(removeBtn);
+      previewsWrap.appendChild(item);
+    });
+
+    if (uploadCount) {
+      uploadCount.textContent =
+        selectedFiles.length === 0
+          ? 'JPG, PNG o WebP (hasta 5 fotos, máx. 10 MB cada una).'
+          : `${selectedFiles.length} ${selectedFiles.length === 1 ? 'foto lista' : 'fotos listas'} para adjuntar en Instagram.`;
+    }
+  };
+
+  const addFiles = (fileList) => {
+    setError('fotos', '');
+    for (const file of Array.from(fileList || [])) {
+      if (!file.type.startsWith('image/')) {
+        setError('fotos', 'Solo se admiten imágenes (JPG, PNG o WebP).');
+        continue;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setError('fotos', `«${file.name}» supera los 10 MB.`);
+        continue;
+      }
+      if (selectedFiles.length >= 5) {
+        setError('fotos', 'Puedes seleccionar un máximo de 5 fotos de referencia.');
+        break;
+      }
+      selectedFiles.push(file);
+    }
+    renderPreviews();
+  };
+
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      addFiles(e.target.files);
+      fileInput.value = '';
+    });
+  }
+
+  if (uploadZone) {
+    ['dragenter', 'dragover'].forEach((evt) => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove('is-dragover');
+      });
+    });
+    uploadZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.className = 'status-msg';
+      statusEl.hidden = true;
+    }
+
+    const hp = form.querySelector('#empresa_web');
+    if (hp && hp.value.trim() !== '') {
+      if (statusEl) {
+        statusEl.className = 'status-msg is-error';
+        statusEl.textContent = 'No se ha podido validar el envío.';
+        statusEl.hidden = false;
+      }
+      return;
+    }
+
+    if (Date.now() - loadedAt < 2000) {
+      if (statusEl) {
+        statusEl.className = 'status-msg is-error';
+        statusEl.textContent = 'Espera un par de segundos antes de enviar la solicitud.';
+        statusEl.hidden = false;
+      }
+      return;
+    }
+
+    const mascota = (form.querySelector('#mascota')?.value || '').trim();
+    const contacto = (form.querySelector('#contacto')?.value || '').trim();
+    const tamanoSel = form.querySelector('#tamano');
+    const tamanoTexto = tamanoSel ? tamanoSel.options[tamanoSel.selectedIndex].text : '';
+    const notas = (form.querySelector('#notas')?.value || '').trim();
+    const privacidad = form.querySelector('#privacidad')?.checked;
+
+    let ok = true;
+
+    if (mascota.length < 1 || mascota.length > 40) {
+      setError('mascota', 'Escribe el nombre de tu mascota (máximo 40 caracteres).');
+      ok = false;
+    } else {
+      setError('mascota', '');
+    }
+
+    const contactValid =
+      /^@?[a-zA-Z0-9._]{2,30}$/.test(contacto) || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contacto);
+    if (!contactValid) {
+      setError('contacto', 'Indica tu @usuario de Instagram o un correo válido.');
+      ok = false;
+    } else {
+      setError('contacto', '');
+    }
+
+    if (notas.length < 10) {
+      setError('notas', 'Cuéntanos algún detalle (raza, pelaje, collar o idea para la peana).');
+      ok = false;
+    } else {
+      setError('notas', '');
+    }
+
+    if (!privacidad) {
+      setError('privacidad', 'Debes aceptar la política de privacidad para continuar.');
+      ok = false;
+    } else {
+      setError('privacidad', '');
+    }
+
+    if (!ok) {
+      const firstBad = form.querySelector('[aria-invalid="true"]');
+      if (firstBad) firstBad.focus();
+      if (statusEl) {
+        statusEl.className = 'status-msg is-error';
+        statusEl.textContent = 'Revisa los campos marcados en rojo antes de continuar.';
+        statusEl.hidden = false;
+      }
+      return;
+    }
+
+    const photoNames =
+      selectedFiles.length > 0
+        ? selectedFiles.map((f) => f.name).join(', ')
+        : 'Las enviaré directamente en el chat de Instagram';
+
+    const summary = [
+      `Hola @crea_layer_, os escribo desde pepepets.es para pedir presupuesto:`,
+      ``,
+      `• Mascota: ${mascota}`,
+      `• Formato: ${tamanoTexto}`,
+      `• Contacto: ${contacto}`,
+      `• Notas especiales: ${notas}`,
+      `• Fotos preparadas (${selectedFiles.length}): ${photoNames}`,
+    ].join('\n');
+
+    if (resultText) resultText.textContent = summary;
+    if (resultBox) resultBox.hidden = false;
+
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(summary);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (statusEl) {
+      statusEl.className = 'status-msg';
+      statusEl.textContent = copied
+        ? 'Resumen listo y copiado al portapapeles. Abre Instagram (@crea_layer_), pégalo y adjunta sus fotos.'
+        : 'Resumen listo. Pulsa «Copiar resumen» y envíanoslo junto con sus fotos a @crea_layer_.';
+      statusEl.hidden = false;
+    }
+  });
+
+  if (copyBtn && resultText) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(resultText.textContent || '');
+        copyBtn.textContent = 'Resumen copiado';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiar resumen';
+        }, 2200);
+      } catch {
+        copyBtn.textContent = 'Selecciona y pulsa Ctrl+C';
+      }
+    });
+  }
+  /* 6. Mesa de inspección interactiva (Cortina Antes/Después + Lupa óptica 2.2×) */
+  const modal = document.getElementById('atelier-lightbox');
+  if (modal) {
+    const cases = [
+      {
+        counter: 'CASO 01 / 04 · PIEZA REAL',
+        title: 'Zeus y Eydá',
+        desc: 'Figura personalizada de persona y perro pintada a pincel con degradados acrílicos en el pelaje, collar de cuero con anilla metálica y peana de piedra con musgo y nombre en relieve.',
+        beforeSrc: '/assets/img/propuestas/antes-zeus.webp',
+        beforeAlt: 'Fotografía original de Zeus en un parque',
+        beforeTag: 'Antes · Foto original',
+        afterSrc: '/assets/img/zeus-eyda-peana.webp',
+        afterAlt: 'Figura artesanal pintada a mano de Zeus y Eydá sobre peana grabada',
+        afterTag: 'Después · Figura 3D',
+        loupeSrc: '/assets/img/zeus-eyda-hero.webp',
+        specs: [
+          ['Taller', '@crea_layer_ · @pepeoscuro'],
+          ['Acabado', 'Acrílico mate pintado a mano'],
+          ['Peana', 'Piedra, musgo y nombre en relieve'],
+        ],
+      },
+      {
+        counter: 'CASO 02 / 04 · MUESTRA',
+        title: 'Milo',
+        desc: 'Ejemplo de figura conmemorativa de gato atigrado modelada a partir de una foto cotidiana de móvil, pintada en tonos cálidos sobre base de tierra fina y letras doradas.',
+        beforeSrc: '/assets/img/propuestas/antes-milo.webp',
+        beforeAlt: 'Fotografía original de Milo junto a una ventana',
+        beforeTag: 'Antes · Foto móvil',
+        afterSrc: '/assets/img/propuestas/despues-milo.webp',
+        afterAlt: 'Ejemplo de figura pintada de Milo sobre peana de tierra y musgo',
+        afterTag: 'Después · Figura 15 cm',
+        loupeSrc: '/assets/img/propuestas/despues-milo.webp',
+        specs: [
+          ['Formato', 'Mediana (15–18 cm aprox.)'],
+          ['Acabado', 'Veladuras acrílicas mate'],
+          ['Peana', 'Tierra, gravilla, musgo y nombre'],
+        ],
+      },
+      {
+        counter: 'CASO 03 / 04 · MUESTRA',
+        title: 'Luna',
+        desc: 'Ejemplo de escultura de perrita de pelo rizado conservando su collar rojo característico sobre una peana de adoquín esculpido y pincel seco.',
+        beforeSrc: '/assets/img/propuestas/antes-luna.webp',
+        beforeAlt: 'Fotografía original de Luna con collar rojo',
+        beforeTag: 'Antes · Foto móvil',
+        afterSrc: '/assets/img/propuestas/despues-luna.webp',
+        afterAlt: 'Ejemplo de figura de Luna sobre peana de adoquines y musgo',
+        afterTag: 'Después · Peana adoquín',
+        loupeSrc: '/assets/img/propuestas/despues-luna.webp',
+        specs: [
+          ['Formato', 'Mediana (15–18 cm aprox.)'],
+          ['Detalle', 'Textura de pelaje y collar fiel'],
+          ['Peana', 'Adoquín gris y brotes de musgo'],
+        ],
+      },
+      {
+        counter: 'CASO 04 / 04 · TALLER REAL',
+        title: 'Del archivo 3D al pincel',
+        desc: 'Vista real de nuestra mesa de trabajo en Alicante: software de preparación 3D, botes de acrílico, pinceles finos y peanas naturales trabajadas una a una.',
+        beforeSrc: '/assets/img/taller-pintado.webp',
+        beforeAlt: 'Mesa real de pintado a mano en el taller de Alicante',
+        beforeTag: 'Mesa de pintura',
+        afterSrc: '/assets/img/peana-musgo.webp',
+        afterAlt: 'Peana real artesanal de tierra y musgo',
+        afterTag: 'Peana artesanal',
+        loupeSrc: '/assets/img/taller-pintado.webp',
+        specs: [
+          ['Ubicación', 'Alicante, España'],
+          ['Proceso', 'Impresión 3D + pintado manual'],
+          ['Envíos', 'Caja rígida a toda España'],
+        ],
+      },
+    ];
+
+    const imgBefore = document.getElementById('lb-img-before');
+    const imgAfter = document.getElementById('lb-img-after');
+    const imgLoupe = document.getElementById('lb-img-loupe');
+    const beforeClip = document.getElementById('lb-before-clip');
+    const divider = document.getElementById('lb-divider');
+    const slider = document.getElementById('lb-slider');
+    const tagBefore = document.getElementById('lb-tag-before');
+    const tagAfter = document.getElementById('lb-tag-after');
+    const compareBox = document.getElementById('lb-compare');
+    const loupeStage = document.getElementById('lb-loupe-stage');
+    const lens = document.getElementById('lb-lens');
+    const loupeTip = document.getElementById('lb-loupe-tip');
+    const counterEl = document.getElementById('lb-counter');
+    const titleEl = document.getElementById('lb-title');
+    const descEl = document.getElementById('lb-desc');
+    const specsEl = document.getElementById('lb-specs');
+    const modeCompareBtn = document.getElementById('lb-mode-compare');
+    const modeLoupeBtn = document.getElementById('lb-mode-loupe');
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+
+    let currentIdx = 0;
+    let currentMode = 'compare';
+    let lastTrigger = null;
+    let introTimer = null;
+
+    const setSplit = (pct) => {
+      const clamped = Math.max(4, Math.min(96, pct));
+      beforeClip.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      divider.style.left = `${clamped}%`;
+      slider.value = String(Math.round(clamped));
+      tagBefore.style.opacity = clamped < 18 ? '0' : '1';
+      tagAfter.style.opacity = clamped > 82 ? '0' : '1';
+    };
+
+    const setMode = (mode) => {
+      currentMode = mode;
+      const isCompare = mode === 'compare';
+      compareBox.hidden = !isCompare;
+      loupeStage.hidden = isCompare;
+      modeCompareBtn.classList.toggle('is-active', isCompare);
+      modeCompareBtn.setAttribute('aria-selected', String(isCompare));
+      modeLoupeBtn.classList.toggle('is-active', !isCompare);
+      modeLoupeBtn.setAttribute('aria-selected', String(!isCompare));
+      if (!isCompare && lens) {
+        lens.classList.remove('is-active');
+        if (loupeTip) loupeTip.style.opacity = '1';
+      }
+    };
+
+    const renderCase = (idx, animateSweep = false) => {
+      currentIdx = (idx + cases.length) % cases.length;
+      const c = cases[currentIdx];
+      imgBefore.src = c.beforeSrc;
+      imgBefore.alt = c.beforeAlt;
+      imgAfter.src = c.afterSrc;
+      imgAfter.alt = c.afterAlt;
+      imgLoupe.src = c.loupeSrc;
+      imgLoupe.alt = c.afterAlt;
+      tagBefore.textContent = c.beforeTag;
+      tagAfter.textContent = c.afterTag;
+      counterEl.textContent = c.counter;
+      titleEl.textContent = c.title;
+      descEl.textContent = c.desc;
+      specsEl.innerHTML = c.specs
+        .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`)
+        .join('');
+
+      lens.style.backgroundImage = `url("${c.loupeSrc}")`;
+
+      if (animateSweep && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        clearTimeout(introTimer);
+        setSplit(30);
+        let step = 0;
+        const sweep = () => {
+          step += 1;
+          const t = Math.min(1, step / 22);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setSplit(30 + eased * 22);
+          if (t < 1) introTimer = requestAnimationFrame(sweep);
+        };
+        introTimer = setTimeout(() => requestAnimationFrame(sweep), 180);
+      } else {
+        setSplit(50);
+      }
+    };
+
+    const openLightbox = (idx, mode, triggerEl) => {
+      lastTrigger = triggerEl || document.activeElement;
+      renderCase(idx, mode === 'compare');
+      setMode(mode || 'compare');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const closeBtn = modal.querySelector('.lb-close-btn');
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const closeLightbox = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      clearTimeout(introTimer);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    document.querySelectorAll('[data-lightbox-open]').forEach((el) => {
+      const launch = () => {
+        const idx = Number(el.getAttribute('data-lightbox-open') || '0');
+        const mode = el.getAttribute('data-lightbox-mode') || 'compare';
+        openLightbox(idx, mode, el);
+      };
+      el.addEventListener('click', launch);
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          launch();
+        }
+      });
+    });
+
+    modal.querySelectorAll('[data-lb-close]').forEach((btn) => {
+      btn.addEventListener('click', closeLightbox);
+    });
+
+    const ctaLink = modal.querySelector('[data-lb-cta]');
+    if (ctaLink) {
+      ctaLink.addEventListener('click', () => {
+        closeLightbox();
+      });
+    }
+
+    modeCompareBtn.addEventListener('click', () => setMode('compare'));
+    modeLoupeBtn.addEventListener('click', () => setMode('loupe'));
+    prevBtn.addEventListener('click', () => renderCase(currentIdx - 1, currentMode === 'compare'));
+    nextBtn.addEventListener('click', () => renderCase(currentIdx + 1, currentMode === 'compare'));
+    slider.addEventListener('input', () => {
+      clearTimeout(introTimer);
+      setSplit(Number(slider.value));
+    });
+
+    // Lupa óptica 2.2× fluida para ratón y dedo (Pointer Events)
+    const ZOOM = 2.2;
+    const moveLoupe = (clientX, clientY) => {
+      const rect = loupeStage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      const lensSize = lens.offsetWidth || 185;
+      lens.style.left = `${x}px`;
+      lens.style.top = `${y}px`;
+      lens.style.backgroundSize = `${rect.width * ZOOM}px ${rect.height * ZOOM}px`;
+      lens.style.backgroundPosition = `${-(x * ZOOM - lensSize / 2)}px ${-(y * ZOOM - lensSize / 2)}px`;
+      lens.classList.add('is-active');
+      if (loupeTip) loupeTip.style.opacity = '0';
+    };
+
+    loupeStage.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType === 'mouse' || ev.buttons > 0) {
+        moveLoupe(ev.clientX, ev.clientY);
+      }
+    });
+    loupeStage.addEventListener('pointerdown', (ev) => {
+      loupeStage.setPointerCapture(ev.pointerId);
+      moveLoupe(ev.clientX, ev.clientY);
+    });
+    loupeStage.addEventListener('pointerleave', () => {
+      lens.classList.remove('is-active');
+      if (loupeTip) loupeTip.style.opacity = '1';
+    });
+    loupeStage.addEventListener('pointerup', () => {
+      if (window.matchMedia('(hover: none)').matches) {
+        lens.classList.remove('is-active');
+        if (loupeTip) loupeTip.style.opacity = '1';
+      }
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') closeLightbox();
+      if (ev.key === 'ArrowLeft') renderCase(currentIdx - 1, currentMode === 'compare');
+      if (ev.key === 'ArrowRight') renderCase(currentIdx + 1, currentMode === 'compare');
+    });
+  }
+})();

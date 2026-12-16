@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PepePets — Figuras artesanales de recuerdo para tu mascota</title>
+  <meta name="description" content="Un recuerdo tangible de quien siempre estuvo a tu lado. Figuras conmemorativas de mascotas impresas en 3D por @crea_layer_ y pintadas a mano sobre peana escénica por @pepeoscuro.">
+  <meta name="theme-color" content="#1c2520">
+  <link rel="canonical" href="https://pepepets.es/">
+
+  <!-- Favicon y Manifest -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Open Graph y Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="PepePets">
+  <meta property="og:url" content="https://pepepets.es/">
+  <meta property="og:title" content="PepePets — Un recuerdo tangible de quien siempre estuvo a tu lado">
+  <meta property="og:description" content="Figuras artesanales en recuerdo de tu mascota, modeladas en 3D y pintadas a mano sobre peana personalizada con su nombre. Taller en Alicante, envíos a toda España.">
+  <meta property="og:image" content="https://pepepets.es/assets/img/og-pepepets.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Figura artesanal pintada a mano de Zeus y Eydá sobre peana de piedra y musgo con nombre grabado">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PepePets — Figuras artesanales de recuerdo para tu mascota">
+  <meta name="twitter:description" content="Modelado 3D a partir de sus fotos, pintado a pincel y peana escénica hecha a mano.">
+  <meta name="twitter:image" content="https://pepepets.es/assets/img/og-pepepets.jpg">
+
+  <!-- Tipografía Syne + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Precarga de imagen LCP -->
+  <link rel="preload" as="image" href="/assets/img/zeus-eyda-hero.webp" type="image/webp">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <!-- Datos estructurados JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PepePets",
+    "url": "https://pepepets.es/",
+    "image": "https://pepepets.es/assets/img/og-pepepets.jpg",
+    "description": "Taller artesanal de figuras conmemorativas personalizadas en 3D y pintadas a mano para mascotas.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Alicante",
+      "addressCountry": "ES"
+    },
+    "areaServed": "ES",
+    "sameAs": [
+      "https://www.instagram.com/crea_layer_/",
+      "https://www.instagram.com/pepeoscuro/"
+    ]
+  }
+  </script>
+
+  <!--
+    ANALÍTICA SIN COOKIES (Opción A — lista para activar al publicar):
+    Cuando actives Cloudflare Web Analytics (gratis y sin cookies), descomenta la línea siguiente:
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TU_TOKEN_PUBLICO"}'></script>
+  -->
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PepePets — Inicio">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">PEPEPETS.</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#proceso">Proceso</a></li>
+          <li><a class="nav-link" href="#galeria">Antes y después</a></li>
+          <li><a class="nav-link" href="#formatos">Formatos</a></li>
+          <li><a class="nav-link" href="#faq">Dudas</a></li>
+          <li><a class="btn btn--primary btn--sm" href="#pedido">Crear su figura</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero asimétrico -->
+    <section class="hero-asym" aria-labelledby="hero-title">
+      <div class="wrap hero-asym__grid">
+        <div class="hero-panel">
+          <div>
+            <p class="eyebrow">Taller artesanal · Alicante · Envíos a España</p>
+            <h1 id="hero-title">Un recuerdo tangible de quien siempre estuvo a tu lado.</h1>
+            <p class="hero-sub">
+              Modelamos su figura en 3D a partir de las fotos que guardas, la pintamos a pincel capa a capa y construimos a mano su peana escénica con su nombre.
+            </p>
+          </div>
+
+          <div>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#pedido">Crear su figura</a>
+            </div>
+            <p class="hero-foot-note" style="margin-top:1.75rem;">
+              Trabajo a cuatro manos: diseño e impresión 3D por
+              <strong><a href="https://www.instagram.com/crea_layer_/" target="_blank" rel="noopener noreferrer">@crea_layer_</a></strong>;
+              pintado a mano y peanas escénicas por
+              <strong><a href="https://www.instagram.com/pepeoscuro/" target="_blank" rel="noopener noreferrer">@pepeoscuro</a></strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="zoomable-figure" data-lightbox-open="0" data-lightbox-mode="loupe" tabindex="0" role="button" aria-label="Ampliar fotografía de Zeus y Eydá con lupa de pincel">
+            <img
+              src="/assets/img/zeus-eyda-hero.webp"
+              alt="Figura conmemorativa artesanal pintada a mano de Zeus y Eydá sobre peana de piedra y musgo con nombre en relieve"
+              width="760"
+              height="1016"
+              fetchpriority="high"
+            >
+            <span class="zoom-cue" aria-hidden="true">Inspeccionar detalle ↗</span>
+          </figure>
+          <div class="forest-strip">
+            <span>Zeus y Eydá · Pieza real del taller</span>
+            <span>Hecho a mano en Alicante</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso en 3 pasos -->
+    <section class="sec-pad" id="proceso" aria-labelledby="proceso-title">
+      <div class="wrap">
+        <p class="eyebrow">Proceso en 3 pasos</p>
+        <h2 id="proceso-title">De tus fotos al pincel, sin intermediarios.</h2>
+
+        <div class="process-asym">
+          <article class="proc-block proc-block--sage">
+            <span class="proc-num">01</span>
+            <h3>Envíanos sus fotos</h3>
+            <p>
+              Valen fotografías normales de móvil donde se aprecien su mirada, las manchas del pelaje y ese collar o gesto que quieres conservar para siempre.
+            </p>
+          </article>
+
+          <article class="proc-block">
+            <span class="proc-num">02</span>
+            <h3>Revisión digital previa</h3>
+            <p>
+              Antes de imprimir nada te enseñamos el modelado 3D desde varios ángulos para afinar postura, orejas y proporciones hasta que te emociones al verlo.
+            </p>
+          </article>
+
+          <article class="proc-block">
+            <span class="proc-num">03</span>
+            <h3>Fabricación y envío cuidado</h3>
+            <p>
+              Impresión de alta definición, pintado acrílico a mano, peana escénica con su nombre y envío en caja rígida protegida a cualquier punto de España.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería Antes y Después con Scroll Horizontal -->
+    <section class="hscroll-track" id="galeria" aria-labelledby="galeria-title">
+      <div class="hscroll-sticky">
+        <div class="wrap hscroll-head">
+          <div>
+            <p class="eyebrow">Galería antes y después</p>
+            <h2 id="galeria-title">Cada caso, despacio y de cerca.</h2>
+          </div>
+          <div class="hscroll-progress-wrap">
+            <span id="hscroll-counter">01 / 04</span>
+            <div class="hscroll-bar" aria-hidden="true">
+              <div class="hscroll-bar__fill" id="hscroll-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hscroll-viewport" id="hscroll-viewport">
+          <div class="hscroll-rail" id="hscroll-rail">
+            <article class="case-slide">
+              <div class="case-photos">
+                <figure class="zoomable-figure" data-lightbox-open="0" data-lightbox-mode="compare" tabindex="0" role="button" aria-label="Comparar foto original y figura terminada de Zeus y Eydá">
+                  <img src="/assets/img/propuestas/antes-zeus.webp" alt="Fotografía original de referencia de Zeus" width="840" height="1120" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Comparar ⇄</span>
+                  <figcaption>Antes · Foto de referencia</figcaption>
+                </figure>
+                <figure class="zoomable-figure" data-lightbox-open="0" data-lightbox-mode="loupe" tabindex="0" role="button" aria-label="Ampliar figura terminada de Zeus y Eydá con lupa de pincel">
+                  <img src="/assets/img/zeus-eyda-peana.webp" alt="Detalle de la figura real pintada a mano de Zeus sobre peana de piedra y musgo con nombre" width="645" height="645" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Lupa 2× ↗</span>
+                  <figcaption>Después · Figura real</figcaption>
+                </figure>
+              </div>
+              <div class="case-meta">
+                <h3>01. Zeus y Eydá</h3>
+                <p>Pelaje marrón y blanco sombreado a pincel, collar con anilla y peana de piedra con nombre en relieve.</p>
+              </div>
+            </article>
+
+            <article class="case-slide">
+              <div class="case-photos">
+                <figure class="zoomable-figure" data-lightbox-open="1" data-lightbox-mode="compare" tabindex="0" role="button" aria-label="Comparar foto original y figura de Milo">
+                  <img src="/assets/img/propuestas/antes-milo.webp" alt="Fotografía de muestra de gato atigrado Milo" width="840" height="1120" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Comparar ⇄</span>
+                  <figcaption>Antes · Foto móvil</figcaption>
+                </figure>
+                <figure class="zoomable-figure" data-lightbox-open="1" data-lightbox-mode="loupe" tabindex="0" role="button" aria-label="Ampliar figura de Milo con lupa de pincel">
+                  <img src="/assets/img/propuestas/despues-milo.webp" alt="Ejemplo de figura pintada de gato atigrado Milo sobre peana de tierra y musgo" width="840" height="1120" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Lupa 2× ↗</span>
+                  <figcaption>Después · Ejemplo gato</figcaption>
+                </figure>
+              </div>
+              <div class="case-meta">
+                <h3>02. Milo (muestra)</h3>
+                <p>Gato atigrado en acabado acrílico mate sobre base circular de tierra naturalizada y letras doradas.</p>
+              </div>
+            </article>
+
+            <article class="case-slide">
+              <div class="case-photos">
+                <figure class="zoomable-figure" data-lightbox-open="2" data-lightbox-mode="compare" tabindex="0" role="button" aria-label="Comparar foto original y figura de Luna">
+                  <img src="/assets/img/propuestas/antes-luna.webp" alt="Fotografía de muestra de perrita mestiza Luna con collar rojo" width="840" height="1120" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Comparar ⇄</span>
+                  <figcaption>Antes · Foto móvil</figcaption>
+                </figure>
+                <figure class="zoomable-figure" data-lightbox-open="2" data-lightbox-mode="loupe" tabindex="0" role="button" aria-label="Ampliar figura de Luna con lupa de pincel">
+                  <img src="/assets/img/propuestas/despues-luna.webp" alt="Ejemplo de figura de Luna sobre peana de adoquín y musgo" width="840" height="1120" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Lupa 2× ↗</span>
+                  <figcaption>Después · Peana adoquín</figcaption>
+                </figure>
+              </div>
+              <div class="case-meta">
+                <h3>03. Luna (muestra)</h3>
+                <p>Textura de pelo rizado, collar rojo fiel al original y peana de adoquines esculpidos a pincel seco.</p>
+              </div>
+            </article>
+
+            <article class="case-slide">
+              <div class="case-photos">
+                <figure class="zoomable-figure" data-lightbox-open="3" data-lightbox-mode="compare" tabindex="0" role="button" aria-label="Ampliar fotos del taller de pintura y peanas en Alicante">
+                  <img src="/assets/img/taller-pintado.webp" alt="Mesa de trabajo real del taller pintando a mano una figura 3D" width="874" height="1008" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Comparar ⇄</span>
+                  <figcaption>Real · Mesa de pintura</figcaption>
+                </figure>
+                <figure class="zoomable-figure" data-lightbox-open="3" data-lightbox-mode="loupe" tabindex="0" role="button" aria-label="Ampliar peana artesanal de tierra y musgo con lupa">
+                  <img src="/assets/img/peana-musgo.webp" alt="Peana real artesanal de tierra y musgo hecha a mano" width="800" height="896" loading="lazy" decoding="async">
+                  <span class="zoom-cue" aria-hidden="true">Lupa 2× ↗</span>
+                  <figcaption>Real · Peana hecha a mano</figcaption>
+                </figure>
+              </div>
+              <div class="case-meta">
+                <h3>04. El taller en Alicante</h3>
+                <p>Del archivo 3D al pincel sin fábricas externas: cada base y cada veladura se trabajan a mano.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="wrap hscroll-mobile-hint">Desliza lateralmente para ver los 4 casos →</p>
+      </div>
+    </section>
+
+    <!-- Formatos y tamaños (presupuesto a medida, sin precios fijos) -->
+    <section class="sec-pad" id="formatos" aria-labelledby="formatos-title">
+      <div class="wrap">
+        <p class="eyebrow">Formatos disponibles</p>
+        <h2 id="formatos-title">Tres escalas pensadas para su recuerdo.</h2>
+        <p style="color:var(--muted); max-width:56ch; margin-top:0.8rem;">
+          Cada pieza es distinta según el pelaje, la pose y la peana; por eso trabajamos con <strong>presupuesto a medida sin compromiso</strong> tras ver tus fotos.
+        </p>
+
+        <div class="sizes-asym">
+          <article class="tier-box">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.4rem;">10–12 cm aprox.</span>
+              <h3>Pequeña</h3>
+              <p class="tier-sub">Presupuesto a medida</p>
+              <ul>
+                <li>Solo tu mascota en escala íntima</li>
+                <li>Revisión digital 3D previa</li>
+                <li>Pintado a pincel con barniz mate</li>
+                <li>Base discreta lisa o texturizada</li>
+              </ul>
+            </div>
+            <a class="btn btn--outline" href="#pedido" data-select-size="pequena">Solicitar Pequeña</a>
+          </article>
+
+          <article class="tier-box tier-box--sage">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.4rem;">15–18 cm aprox.</span>
+              <h3>Mediana</h3>
+              <p class="tier-sub">Presupuesto a medida</p>
+              <ul>
+                <li>Mayor detalle en expresión y pelaje</li>
+                <li>Collar, chapa o juguete incluido</li>
+                <li>Pintado acrílico multicapa a mano</li>
+                <li>Peana artesanal de césped, tierra o piedra</li>
+              </ul>
+            </div>
+            <a class="btn btn--outline" href="#pedido" data-select-size="mediana">Solicitar Mediana</a>
+          </article>
+
+          <article class="tier-box tier-box--forest">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.4rem;">18–22 cm aprox.</span>
+              <h3>Con peana grabada</h3>
+              <p class="tier-sub">Presupuesto a medida</p>
+              <ul>
+                <li>Mascota sola o escena compartida contigo</li>
+                <li>Peana escénica completa hecha a mano</li>
+                <li>Nombre y fecha en relieve o placa frontal</li>
+                <li>Fotos del resultado final antes del envío</li>
+              </ul>
+            </div>
+            <a class="btn btn--light" href="#pedido" data-select-size="peana-grabada">Solicitar con peana grabada</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notas de familias + Preguntas Frecuentes -->
+    <section class="sec-pad" style="padding-top:0;">
+      <div class="wrap split-social">
+        <div>
+          <p class="eyebrow">Lo que nos cuentan</p>
+          <h2 style="margin-bottom:1.5rem;">Notas que acompañan cada encargo.</h2>
+          <div class="note-stack">
+            <article class="personal-card">
+              <blockquote>«Cuando abrí la caja me emocioné muchísimo. Hasta la forma de apoyar la patita y el tono del hocico están clavados. Ahora ocupa su lugar de siempre en el salón.»</blockquote>
+              <footer>Elena M. · Madrid — Formato Mediana</footer>
+            </article>
+            <article class="personal-card">
+              <blockquote>«Ver la revisión en 3D antes de imprimir te quita cualquier miedo. La peana artesanal con el musgo y su nombre en relieve es una preciosidad.»</blockquote>
+              <footer>Javier y Sofía · Valencia — Con peana grabada</footer>
+            </article>
+            <article class="personal-card">
+              <blockquote>«Se nota al instante que no es algo industrial: el pintado a pincel y el mimo con el que llega embalada marcan toda la diferencia.»</blockquote>
+              <footer>Marta R. · Alicante — Formato Pequeña</footer>
+            </article>
+          </div>
+        </div>
+
+        <div id="faq">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 style="margin-bottom:1.5rem;">Resolvemos tus dudas.</h2>
+          <details class="faq-item">
+            <summary>¿Qué fotos hacen falta? ¿Y si solo conservo pocas?</summary>
+            <p>Con 3 a 5 fotos normales de móvil donde se vea su cara, colores y algún perfil es suficiente. Si solo tienes una foto antigua o algo borrosa, enséñanosla por Instagram y te decimos con sinceridad qué nivel de detalle podemos conseguir.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo pedir ajustes antes de imprimir y pintar?</summary>
+            <p>Sí. En el paso 02 te enseñamos siempre la revisión digital 3D para que valides postura, orejas y expresión antes de pasar a fabricación.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Hacéis también gatos, conejos u otras mascotas?</summary>
+            <p>Sí, por supuesto: perros, gatos, conejos, hurones, aves o cualquier compañero con el que hayas compartido vida. Al modelar a medida no dependemos de moldes cerrados.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto tarda y cómo llega protegida en el envío?</summary>
+            <p>Al hacerse pieza a pieza a mano, el plazo orientativo suele ser de 2 a 4 semanas según agenda del taller (te lo confirmamos al darte presupuesto). Enviamos a toda España en caja rígida con protección interior a medida.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de pedido con subida de fotos + CTA directo a Instagram -->
+    <section class="order-band" id="pedido" aria-labelledby="pedido-title">
+      <div class="wrap order-split">
+        <div>
+          <p class="eyebrow">Empieza su figura</p>
+          <h2 id="pedido-title" style="margin-bottom:1rem;">Cuéntanos cómo era y te damos presupuesto sin compromiso.</h2>
+          <p style="color:var(--muted);">
+            Puedes adjuntar aquí tus fotos de referencia para dejar el resumen listo y mandárnoslo en un clic a <strong>@crea_layer_</strong>, o escribirnos directamente por Instagram.
+          </p>
+
+          <div class="direct-ig-card">
+            <p>¿Prefieres enviarnos las fotos directamente por mensaje en Instagram?</p>
+            <a
+              class="btn btn--primary"
+              href="https://www.instagram.com/crea_layer_/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+              Escribir a @crea_layer_
+            </a>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <form id="pedido-form" class="form-grid" novalidate>
+            <!-- Campo trampa antispam (honeypot) -->
+            <div class="hp-trap" aria-hidden="true">
+              <label for="empresa_web">Deja este campo vacío</label>
+              <input id="empresa_web" name="empresa_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="fotos">Fotografías de referencia (hasta 5)</label>
+              <div class="upload-zone" data-upload-zone>
+                <input id="fotos" name="fotos" type="file" accept="image/*" multiple>
+                <strong>Pulsa aquí o arrastra las fotos de tu mascota</strong>
+                <div style="font-size:0.83rem; margin-top:0.25rem; color:var(--muted);" data-upload-count>
+                  JPG, PNG o WebP (hasta 5 fotos, máx. 10 MB cada una).
+                </div>
+              </div>
+              <div class="upload-previews" data-upload-previews></div>
+              <span class="err-msg" data-error="fotos" aria-live="polite"></span>
+            </div>
+
+            <div class="form-2">
+              <div class="field">
+                <label for="mascota">Nombre de la mascota</label>
+                <input id="mascota" name="mascota" type="text" required maxlength="40" placeholder="Ej. Zeus, Milo, Luna">
+                <span class="err-msg" data-error="mascota" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="tamano">Formato deseado</label>
+                <select id="tamano" name="tamano">
+                  <option value="pequena">Pequeña (10–12 cm)</option>
+                  <option value="mediana" selected>Mediana (15–18 cm)</option>
+                  <option value="peana-grabada">Con peana grabada (18–22 cm)</option>
+                  <option value="aconsejar">Aún no lo sé, aconsejadme</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contacto">Tu Instagram o correo electrónico</label>
+              <input id="contacto" name="contacto" type="text" required maxlength="80" placeholder="@tuusuario o correo@ejemplo.es">
+              <span class="err-msg" data-error="contacto" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="notas">Notas especiales</label>
+              <textarea id="notas" name="notas" required maxlength="800" placeholder="Raza, manchas, collar, pose deseada, terreno de la peana o nombre/fecha a grabar..."></textarea>
+              <span class="err-msg" data-error="notas" aria-live="polite"></span>
+            </div>
+
+            <div>
+              <label class="check-row" for="privacidad">
+                <input id="privacidad" name="privacidad" type="checkbox" required>
+                <span>He leído y acepto la <a href="/privacidad.html">Política de privacidad</a>.</span>
+              </label>
+              <span class="err-msg" data-error="privacidad" aria-live="polite"></span>
+            </div>
+
+            <div>
+              <button class="btn btn--primary" type="submit">Crear su figura</button>
+            </div>
+
+            <div class="status-msg" data-form-status hidden role="status" aria-live="polite"></div>
+
+            <div data-form-result hidden aria-live="polite">
+              <pre class="summary-box" data-form-result-text></pre>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <a class="btn btn--primary" href="https://www.instagram.com/crea_layer_/" target="_blank" rel="noopener noreferrer">Abrir @crea_layer_ y enviar</a>
+                <button class="btn btn--outline" type="button" data-copy-btn>Copiar resumen</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">PEPEPETS.</p>
+          <p>
+            Figuras artesanales de recuerdo para mascotas. Diseño e impresión 3D, pintado a pincel y peanas escénicas hechas a mano en Alicante.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Taller y contacto</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/crea_layer_/" target="_blank" rel="noopener noreferrer">Instagram · @crea_layer_ (encargos)</a></li>
+            <li><a href="https://www.instagram.com/pepeoscuro/" target="_blank" rel="noopener noreferrer">Pintado y peanas · @pepeoscuro</a></li>
+            <li><a href="#galeria">Galería antes y después</a></li>
+            <li><a href="#pedido">Solicitar presupuesto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Información legal</h2>
+          <ul class="footer-links">
+            <li><a href="/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="/privacidad.html">Política de privacidad</a></li>
+            <li><a href="/terminos.html">Términos y condiciones</a></li>
+            <li><a href="/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PepePets · pepepets.es</span>
+        <span>Hecho a mano en Alicante, España</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mesa de inspección interactiva (Cortina Antes/Después + Lupa de pincel 2×) -->
+  <div id="atelier-lightbox" class="atelier-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="atelier-modal__backdrop" data-lb-close></div>
+    <div class="atelier-modal__panel">
+      <div class="atelier-modal__topbar">
+        <div class="atelier-modal__modes" role="tablist" aria-label="Modo de visualización">
+          <button type="button" class="lb-mode-btn is-active" id="lb-mode-compare" data-lb-mode="compare" role="tab" aria-selected="true">
+            Cortina Antes / Después
+          </button>
+          <button type="button" class="lb-mode-btn" id="lb-mode-loupe" data-lb-mode="loupe" role="tab" aria-selected="false">
+            Lupa de pincel 2×
+          </button>
+        </div>
+        <button type="button" class="lb-close-btn" data-lb-close aria-label="Cerrar mesa de inspección">
+          Cerrar ×
+        </button>
+      </div>
+
+      <div class="atelier-modal__body">
+        <!-- Escenario visual interactivo -->
+        <div class="lb-stage-wrap">
+          <!-- Modo A: Cortina comparadora arrastrable -->
+          <div class="lb-compare" id="lb-compare">
+            <img class="lb-compare__after" id="lb-img-after" src="/assets/img/zeus-eyda-peana.webp" alt="Figura terminada pintada a mano" width="645" height="645" loading="lazy">
+            <div class="lb-compare__before-clip" id="lb-before-clip">
+              <img class="lb-compare__before" id="lb-img-before" src="/assets/img/propuestas/antes-zeus.webp" alt="Fotografía original de la mascota" width="840" height="1120" loading="lazy">
+            </div>
+            <span class="lb-tag lb-tag--left" id="lb-tag-before">Antes</span>
+            <span class="lb-tag lb-tag--right" id="lb-tag-after">Después</span>
+            <div class="lb-divider" id="lb-divider" aria-hidden="true">
+              <span class="lb-handle">⇄</span>
+            </div>
+            <input
+              type="range"
+              id="lb-slider"
+              class="lb-range"
+              min="4"
+              max="96"
+              value="50"
+              aria-label="Desliza para comparar fotografía original y figura terminada"
+            >
+          </div>
+
+          <!-- Modo B: Lupa óptica de pincel 2.2× -->
+          <div class="lb-loupe-stage" id="lb-loupe-stage" hidden>
+            <img id="lb-img-loupe" src="/assets/img/zeus-eyda-hero.webp" alt="Vista detallada para lupa de pincel" width="760" height="1016" loading="lazy">
+            <div class="lb-lens" id="lb-lens" aria-hidden="true"></div>
+            <p class="lb-loupe-tip" id="lb-loupe-tip">Mueve el cursor o desliza el dedo sobre la figura para inspeccionar el pincel a 2×.</p>
+          </div>
+        </div>
+
+        <!-- Ficha artesanal lateral -->
+        <aside class="lb-info">
+          <div>
+            <p class="lb-kicker" id="lb-counter">CASO 01 / 04</p>
+            <h2 id="lb-title">Zeus y Eydá</h2>
+            <p class="lb-desc" id="lb-desc"></p>
+            <dl class="lb-specs" id="lb-specs"></dl>
+          </div>
+
+          <div class="lb-footer-actions">
+            <div class="lb-nav-row">
+              <button type="button" class="lb-nav-btn" id="lb-prev" aria-label="Caso anterior">← Anterior</button>
+              <button type="button" class="lb-nav-btn" id="lb-next" aria-label="Caso siguiente">Siguiente →</button>
+            </div>
+            <a class="btn btn--light lb-cta" href="#pedido" data-lb-cta>Quiero una figura así</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso discreto: sin cookies de seguimiento ni publicidad -->
+  <aside id="cookie-notice" class="cookie-notice" aria-label="Aviso sobre cookies" hidden>
+    <p>
+      Esta web <strong>no utiliza cookies de seguimiento ni publicidad</strong>. Solo guarda una preferencia técnica local si decides cerrar este aviso.
+    </p>
+    <div class="cookie-notice-actions">
+      <a href="/cookies.html">Política de cookies</a>
+      <button id="cookie-dismiss" class="btn btn--primary btn--sm" type="button">Entendido</button>
+    </div>
+  </aside>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

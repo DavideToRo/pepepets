@@ -1,0 +1,22 @@
+{
+  "name": "PepePets — Figuras artesanales de recuerdo para mascotas",
+  "short_name": "PepePets",
+  "description": "Figuras conmemorativas personalizadas de tu mascota, impresas en 3D y pintadas a mano sobre peana escénica.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F6F0",
+  "theme_color": "#1C2520",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
