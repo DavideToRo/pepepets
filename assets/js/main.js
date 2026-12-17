@@ -126,7 +126,7 @@
     });
   });
 
-  /* 5. Formulario de pedido: compresión cliente de fotos + envío real a hola@pepepets.es */
+  /* 5. Formulario de pedido: compresión cliente de fotos + envío directo vía Google Apps Script */
   const form = document.getElementById('pedido-form');
   if (!form) return;
 
@@ -193,6 +193,19 @@
         resolve(file);
       };
       img.src = objUrl;
+    });
+
+  // Convierte un File/Blob a base64 puro (sin cabecera data:) para enviarlo en JSON a Google Apps Script
+  const fileToBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const comma = res.indexOf(',');
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
+      reader.readAsDataURL(file);
     });
 
   const renderPreviews = () => {
@@ -364,36 +377,38 @@
     }
 
     try {
-      const payload = new FormData();
-      payload.append('_subject', `Nuevo encargo PepePets — ${mascota}`);
-      payload.append('_template', 'table');
-      payload.append('_captcha', 'false');
-      payload.append('_honey', '');
-      payload.append('Mascota', mascota);
-      payload.append('Formato', tamanoTexto);
-      payload.append('Acabado', acabadoTexto);
-      payload.append('Contacto', contacto);
-      payload.append('Notas especiales', notas);
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contacto)) {
-        payload.append('_replyto', contacto);
-      }
-
+      const fotosPayload = [];
       if (selectedFiles.length > 0) {
         const compressed = await Promise.all(selectedFiles.map(compressImageFile));
-        compressed.forEach((f) => {
-          payload.append('attachment', f, f.name);
-        });
+        for (const f of compressed) {
+          const base64 = await fileToBase64(f);
+          fotosPayload.push({
+            name: f.name,
+            type: f.type || 'image/jpeg',
+            base64,
+          });
+        }
       }
 
+      const payload = {
+        _honey: '',
+        mascota,
+        formato: tamanoTexto,
+        acabado: acabadoTexto,
+        contacto,
+        notas,
+        fotos: fotosPayload,
+      };
+
+      // Enviamos como text/plain (sin cabecera custom) para evitar preflight CORS en Google Apps Script
       const response = await fetch(form.action, {
         method: 'POST',
-        body: payload,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success === 'false' || data.success === false) {
-        throw new Error(data.message || 'No se pudo completar el envío.');
+      if (!response.ok || data.ok === false) {
+        throw new Error(data.error || 'No se pudo completar el envío.');
       }
 
       const photoNames =
