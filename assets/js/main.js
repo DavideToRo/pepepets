@@ -126,7 +126,7 @@
     });
   });
 
-  /* 5. Formulario de pedido: subida de fotos + validación + antispam */
+  /* 5. Formulario de pedido: compresión cliente de fotos + envío real a hola@pepepets.es */
   const form = document.getElementById('pedido-form');
   if (!form) return;
 
@@ -138,7 +138,7 @@
   const statusEl = form.querySelector('[data-form-status]');
   const resultBox = form.querySelector('[data-form-result]');
   const resultText = form.querySelector('[data-form-result-text]');
-  const copyBtn = form.querySelector('[data-copy-btn]');
+  const submitBtn = form.querySelector('#submit-btn');
 
   let selectedFiles = [];
 
@@ -151,6 +151,49 @@
     }
     if (err) err.textContent = msg || '';
   };
+
+  // Comprime cada foto en el navegador (máx. 1400px, JPEG 0.82) para garantizar envíos rápidos sin superar el límite de adjuntos
+  const compressImageFile = (file) =>
+    new Promise((resolve) => {
+      if (!file.type.startsWith('image/') || file.size < 450 * 1024) {
+        resolve(file);
+        return;
+      }
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const MAX_DIM = 1400;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          const ratio = Math.min(MAX_DIM / width, MAX_DIM / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+            resolve(new File([blob], cleanName, { type: 'image/jpeg' }));
+          },
+          'image/jpeg',
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve(file);
+      };
+      img.src = objUrl;
+    });
 
   const renderPreviews = () => {
     if (!previewsWrap) return;
@@ -183,8 +226,8 @@
     if (uploadCount) {
       uploadCount.textContent =
         selectedFiles.length === 0
-          ? 'JPG, PNG o WebP (hasta 5 fotos, máx. 10 MB cada una).'
-          : `${selectedFiles.length} ${selectedFiles.length === 1 ? 'foto lista' : 'fotos listas'} para adjuntar en Instagram.`;
+          ? 'JPG, PNG o WebP (hasta 5 fotos; se optimizan automáticamente al enviar).'
+          : `${selectedFiles.length} ${selectedFiles.length === 1 ? 'foto adjunta' : 'fotos adjuntas'} listas para enviar.`;
     }
   };
 
@@ -195,12 +238,12 @@
         setError('fotos', 'Solo se admiten imágenes (JPG, PNG o WebP).');
         continue;
       }
-      if (file.size > 10 * 1024 * 1024) {
-        setError('fotos', `«${file.name}» supera los 10 MB.`);
+      if (file.size > 15 * 1024 * 1024) {
+        setError('fotos', `«${file.name}» supera los 15 MB.`);
         continue;
       }
       if (selectedFiles.length >= 5) {
-        setError('fotos', 'Puedes seleccionar un máximo de 5 fotos de referencia.');
+        setError('fotos', 'Puedes adjuntar un máximo de 5 fotos de referencia.');
         break;
       }
       selectedFiles.push(file);
@@ -241,6 +284,7 @@
       statusEl.className = 'status-msg';
       statusEl.hidden = true;
     }
+    if (resultBox) resultBox.hidden = true;
 
     const hp = form.querySelector('#empresa_web');
     if (hp && hp.value.trim() !== '') {
@@ -313,57 +357,85 @@
       return;
     }
 
-    const photoNames =
-      selectedFiles.length > 0
-        ? selectedFiles.map((f) => f.name).join(', ')
-        : 'Las enviaré directamente en el chat de Instagram';
-
-    const summary = [
-      `Hola @crea_layer_, os escribo desde pepepets.es para pedir presupuesto:`,
-      ``,
-      `• Mascota: ${mascota}`,
-      `• Formato: ${tamanoTexto}`,
-      `• Acabado: ${acabadoTexto}`,
-      `• Contacto: ${contacto}`,
-      `• Notas especiales: ${notas}`,
-      `• Fotos preparadas (${selectedFiles.length}): ${photoNames}`,
-    ].join('\n');
-
-    if (resultText) resultText.textContent = summary;
-    if (resultBox) resultBox.hidden = false;
-
-    let copied = false;
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(summary);
-        copied = true;
-      } catch {
-        copied = false;
-      }
+    const originalLabel = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = selectedFiles.length > 0 ? 'Optimizando y enviando fotos…' : 'Enviando solicitud…';
     }
 
-    if (statusEl) {
-      statusEl.className = 'status-msg';
-      statusEl.textContent = copied
-        ? 'Resumen listo y copiado al portapapeles. Abre Instagram (@crea_layer_), pégalo y adjunta sus fotos.'
-        : 'Resumen listo. Pulsa «Copiar resumen» y envíanoslo junto con sus fotos a @crea_layer_.';
-      statusEl.hidden = false;
+    try {
+      const payload = new FormData();
+      payload.append('_subject', `Nuevo encargo PepePets — ${mascota}`);
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+      payload.append('_honey', '');
+      payload.append('Mascota', mascota);
+      payload.append('Formato', tamanoTexto);
+      payload.append('Acabado', acabadoTexto);
+      payload.append('Contacto', contacto);
+      payload.append('Notas especiales', notas);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contacto)) {
+        payload.append('_replyto', contacto);
+      }
+
+      if (selectedFiles.length > 0) {
+        const compressed = await Promise.all(selectedFiles.map(compressImageFile));
+        compressed.forEach((f) => {
+          payload.append('attachment', f, f.name);
+        });
+      }
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: payload,
+        headers: { Accept: 'application/json' },
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'No se pudo completar el envío.');
+      }
+
+      const photoNames =
+        selectedFiles.length > 0
+          ? selectedFiles.map((f) => f.name).join(', ')
+          : 'Sin fotos adjuntas (puedes mandarlas por Instagram cuando quieras)';
+
+      if (resultText) {
+        resultText.textContent = [
+          `Resumen enviado al taller:`,
+          `• Mascota: ${mascota}`,
+          `• Formato: ${tamanoTexto} · ${acabadoTexto}`,
+          `• Contacto: ${contacto}`,
+          `• Fotos adjuntas (${selectedFiles.length}): ${photoNames}`,
+        ].join('\n');
+      }
+      if (resultBox) resultBox.hidden = false;
+
+      if (statusEl) {
+        statusEl.className = 'status-msg';
+        statusEl.textContent =
+          '¡Solicitud enviada! Hemos recibido tus datos y tus fotos correctamente. Te responderemos muy pronto.';
+        statusEl.hidden = false;
+      }
+
+      form.reset();
+      selectedFiles = [];
+      renderPreviews();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.className = 'status-msg is-error';
+        statusEl.textContent =
+          'No se ha podido enviar el formulario ahora mismo. Puedes escribirnos directamente al chat de @crea_layer_ en Instagram o a hola@pepepets.es.';
+        statusEl.hidden = false;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel || 'Enviar solicitud y fotos';
+      }
     }
   });
-
-  if (copyBtn && resultText) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(resultText.textContent || '');
-        copyBtn.textContent = 'Resumen copiado';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copiar resumen';
-        }, 2200);
-      } catch {
-        copyBtn.textContent = 'Selecciona y pulsa Ctrl+C';
-      }
-    });
-  }
   /* 6. Mesa de inspección interactiva (Cortina Antes/Después + Lupa óptica 2.2×) */
   const modal = document.getElementById('atelier-lightbox');
   if (modal) {

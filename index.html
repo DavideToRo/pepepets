@@ -394,14 +394,14 @@
           <p class="eyebrow">Empieza su figura</p>
           <h2 id="pedido-title" style="margin-bottom:1rem;">Cuéntanos cómo era y te damos presupuesto sin compromiso.</h2>
           <p style="color:var(--muted);">
-            Puedes adjuntar aquí tus fotos de referencia para dejar el resumen listo y mandárnoslo en un clic a <strong>@crea_layer_</strong>, o escribirnos directamente por Instagram.
+            Sube aquí sus fotos y cuéntanos cómo era: <strong>tu solicitud y las fotografías nos llegan directamente al correo del taller</strong> sin salir de la web, o si lo prefieres puedes escribirnos por Instagram.
           </p>
 
           <div class="direct-ig-card">
             <p>¿Prefieres enviarnos las fotos directamente por mensaje en Instagram?</p>
             <a
               class="btn btn--primary"
-              href="https://www.instagram.com/crea_layer_/"
+              href="https://ig.me/m/crea_layer_"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -410,26 +410,33 @@
                 <circle cx="12" cy="12" r="4.2"></circle>
                 <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle>
               </svg>
-              Escribir a @crea_layer_
+              Abrir chat con @crea_layer_
             </a>
           </div>
         </div>
 
         <div class="order-card">
-          <form id="pedido-form" class="form-grid" novalidate>
+          <form
+            id="pedido-form"
+            class="form-grid"
+            action="https://formsubmit.co/ajax/hola@pepepets.es"
+            method="POST"
+            enctype="multipart/form-data"
+            novalidate
+          >
             <!-- Campo trampa antispam (honeypot) -->
             <div class="hp-trap" aria-hidden="true">
               <label for="empresa_web">Deja este campo vacío</label>
-              <input id="empresa_web" name="empresa_web" type="text" tabindex="-1" autocomplete="off">
+              <input id="empresa_web" name="_honey" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="field">
               <label for="fotos">Fotografías de referencia (hasta 5)</label>
               <div class="upload-zone" data-upload-zone>
-                <input id="fotos" name="fotos" type="file" accept="image/*" multiple>
+                <input id="fotos" name="attachment" type="file" accept="image/*" multiple>
                 <strong>Pulsa aquí o arrastra las fotos de tu mascota</strong>
                 <div style="font-size:0.83rem; margin-top:0.25rem; color:var(--muted);" data-upload-count>
-                  JPG, PNG o WebP (hasta 5 fotos, máx. 10 MB cada una).
+                  JPG, PNG o WebP (hasta 5 fotos; se optimizan automáticamente al enviar).
                 </div>
               </div>
               <div class="upload-previews" data-upload-previews></div>
@@ -484,7 +491,7 @@
             </div>
 
             <div>
-              <button class="btn btn--primary" type="submit">Crear su figura</button>
+              <button class="btn btn--primary" type="submit" id="submit-btn">Enviar solicitud y fotos</button>
             </div>
 
             <div class="status-msg" data-form-status hidden role="status" aria-live="polite"></div>
@@ -492,8 +499,7 @@
             <div data-form-result hidden aria-live="polite">
               <pre class="summary-box" data-form-result-text></pre>
               <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                <a class="btn btn--primary" href="https://www.instagram.com/crea_layer_/" target="_blank" rel="noopener noreferrer">Abrir @crea_layer_ y enviar</a>
-                <button class="btn btn--outline" type="button" data-copy-btn>Copiar resumen</button>
+                <a class="btn btn--outline" href="https://ig.me/m/crea_layer_" target="_blank" rel="noopener noreferrer">También puedes escribirnos por Instagram</a>
               </div>
             </div>
           </form>
